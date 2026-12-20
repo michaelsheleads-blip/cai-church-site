@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Christian Assemblies International</title>
+  <!-- Lightweight QR Code Generator -->
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --primary: #6b21a8;       /* Royal Purple from emblem cross */
+      --primary-dark: #4c1d95;
+      --accent: #1e3a8a;        /* Deep Globe Blue from emblem */
+      --dark: #090d16;          /* Matches logo black background */
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: #fff;
+    }
+    .nav-brand img {
+      height: 38px;
+      width: auto;
+      border-radius: 4px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #c084fc; }
+    .btn-qr-nav {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero Banner - Showcases Logo Boldly */
+    .hero {
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--dark) 75%);
+      color: #fff;
+      text-align: center;
+      padding: 3rem 1.25rem 3.5rem;
+      border-bottom: 4px solid var(--primary);
+    }
+    .hero-logo {
+      max-width: 260px;
+      width: 75%;
+      height: auto;
+      margin: 0 auto 1.25rem;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(107, 33, 168, 0.35);
+    }
+    .hero-tagline {
+      display: inline-block;
+      background: rgba(107, 33, 168, 0.3);
+      border: 1px solid #a855f7;
+      color: #e9d5ff;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.65rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 1.75rem;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: transparent; border: 1.5px solid #94a3b8; color: #fff; }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+
+    /* Containers & Sections */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .section-header h2 {
+      font-size: 1.75rem;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+    .section-header p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #f3e8ff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Highlight Banner (Returning Members) */
+    .welcome-back {
+      background: #f3e8ff;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Forms */
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .checkbox-row input { width: auto; margin-top: 0.25rem; }
+
+    /* QR Box */
+    .qr-card {
+      text-align: center;
+      background: #fff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .qr-render {
+      display: flex;
+      justify-content: center;
+      margin: 1rem auto;
+      padding: 0.75rem;
+      background: #fff;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    /* EFT Box */
+    .eft-box {
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin: 1rem 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.8);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 400px;
+      width: 100%;
+      padding: 1.75rem;
+      text-align: center;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2.25rem 1.25rem;
+      font-size: 0.88rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#home" class="nav-brand">
+      <img src="The%20Christian%20Assemblies%20logo.png" alt="CAI Logo" />
+      <span>THE CHRISTIAN ASSEMBLIES INTL</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">Ministries</a>
+      <a href="#youth">Youth</a>
+      <a href="#prayer">Prayer</a>
+      <a href="#giving">Giving</a>
+      <button class="btn-qr-nav" onclick="openQrModal('share')">Share QR</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="hero">
+    <img src="The%20Christian%20Assemblies%20logo.png" alt="The Christian Assemblies International Logo" class="hero-logo" />
+    <div class="hero-tagline">The Whole Gospel For The Whole World</div>
+    <h1>Welcome Home to The Christian Assemblies International</h1>
+    <p>A Spirit-filled Pentecostal family rooted in worship, the Word, and genuine community. Whether it’s your first visit or you’re coming back home, there is a seat waiting for you.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn btn-primary">Plan Your Visit</a>
+      <a href="#giving" class="btn btn-outline">Tithes &amp; Giving</a>
+      <button class="btn btn-outline" onclick="openQrModal('share')">Show Website QR</button>
+    </div>
+  </header>
+
+  <!-- Service Times -->
+  <section id="services" class="container">
+    <div class="section-header">
+      <h2>Join Us This Week</h2>
+      <p>Experience uplifting worship, practical Bible teaching, and warm fellowship.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge">Sundays • 09:00 AM</span>
+        <h3>Sunday Celebration Service</h3>
+        <p>Praise, worship, prayer, and an empowering message for the whole family. Children’s church runs alongside the main service.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Wednesdays • 18:00 PM</span>
+        <h3>Midweek Prayer &amp; Word</h3>
+        <p>Recharge midweek through corporate intercession, Bible study, and spiritual encouragement.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Fridays • 17:30 PM</span>
+        <h3>Youth Hangout &amp; Worship</h3>
+        <p>A vibrant space for young people to build friendships, develop their gifts, and grow in faith.</p>
+      </div>
+    </div>
+
+    <div class="welcome-back">
+      <div>
+        <h3 style="color: var(--primary-dark); margin-bottom: 0.25rem;">Been Away For a While?</h3>
+        <p style="font-size: 0.95rem;">No awkward questions—just open arms. Come as you are this Sunday or reconnect with a care leader.</p>
+      </div>
+      <button class="btn btn-whatsapp" onclick="handleWhatsAppPlaceholder('Main Church WhatsApp Community')">
+        Join WhatsApp Community
+      </button>
+    </div>
+  </section>
+
+  <!-- About Us & Ministries -->
+  <section id="about" class="container" style="padding-top: 0;">
+    <div class="section-header">
+      <h2>Who We Are &amp; Ministries</h2>
+      <p>Die Christen-Gemeentes Intl • Proclaiming the whole Gospel to our community and beyond.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Member Care &amp; Fellowship Groups</h3>
+        <p>Nobody should walk alone. Our congregation is organised into welcoming care groups led by dedicated leaders who pray together, check in regularly, and support families through every season.</p>
+      </div>
+      <div class="card">
+        <h3>Worship &amp; Creative Arts</h3>
+        <p>Using music, singing, sound, and media to create an atmosphere where people encounter the presence of God.</p>
+      </div>
+      <div class="card">
+        <h3>Men’s &amp; Women’s Fellowships</h3>
+        <p>Equipping men and women to lead with integrity at home, in the workplace, and in the church.</p>
+      </div>
+      <div class="card">
+        <h3>Community Outreach</h3>
+        <p>Serving local families with practical compassion, prayer, and the hope of Jesus Christ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Youth Section -->
+  <section id="youth" class="container" style="padding-top: 0;">
+    <div class="card" style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); color: #fff; border: none;">
+      <span class="badge" style="background: var(--primary); color: #fff;">NextGen Youth Ministry</span>
+      <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">More Than Just a Sunday Service</h2>
+      <p style="color: #cbd5e1; margin-bottom: 1.5rem;">Our youth don’t just attend—they belong, build talents, and lead.</p>
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div>
+          <h4 style="color: #d8b4fe;">1. Spiritual Growth</h4>
+          <p style="font-size: 0.92rem; color: #e2e8f0;">Youth-led prayer, real-life Bible discussions, and worship nights.</p>
+        </div>
+        <div>
+          <h4 style="color: #d8b4fe;">2. Talent Development</h4>
+          <p style="font-size: 0.92rem; color: #e2e8f0;">Step into music, singing, dance, drama, photography, and media production.</p>
+        </div>
+        <div>
+          <h4 style="color: #d8b4fe;">3. Social &amp; Outreach</h4>
+          <p style="font-size: 0.92rem; color: #e2e8f0;">Sports days, camps, game nights, and local community projects.</p>
+        </div>
+        <div>
+          <h4 style="color: #d8b4fe;">4. Youth Leadership</h4>
+          <p style="font-size: 0.92rem; color: #e2e8f0;">Mentorship and active representation in planning church initiatives.</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="handleWhatsAppPlaceholder('Youth Ministry WhatsApp Group')">
+        Join Youth WhatsApp Group
+      </button>
+    </div>
+  </section>
+
+  <!-- Confidential Prayer Request & Visitor Card -->
+  <section id="prayer" class="container" style="padding-top: 0;">
+    <div class="section-header">
+      <h2>Prayer Requests &amp; Connect Card</h2>
+      <p>Every prayer request is handled with strict pastoral confidentiality under POPIA.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Submit a Confidential Prayer Request</h3>
+        <form id="prayerForm" onsubmit="submitPrayerLocal(event)">
+          <div class="form-group">
+            <label for="pName">Your Name (Optional)</label>
+            <input type="text" id="pName" placeholder="e.g., Thabo M." />
+          </div>
+          <div class="form-group">
+            <label for="pPhone">WhatsApp / Phone (Optional - if you'd like a call)</label>
+            <input type="tel" id="pPhone" placeholder="e.g., 072 123 4567" />
+          </div>
+          <div class="form-group">
+            <label for="pRequest">How can we pray with you? *</label>
+            <textarea id="pRequest" rows="4" required placeholder="Write your prayer request here..."></textarea>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="popiaCheck" required />
+            <label for="popiaCheck">I consent to The Christian Assemblies International processing this information confidentially for pastoral prayer and care (POPIA).</label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Prayer Request</button>
+        </form>
+        <p id="prayerStatus" style="margin-top: 0.85rem; font-weight: 600; color: #16a34a; display: none;"></p>
+      </div>
+
+      <div class="qr-card">
+        <h3>Scan to Share Our Church</h3>
+        <p style="font-size: 0.9rem; color: var(--muted);">Let a friend, family member, or visitor scan this QR code to open our website on their phone.</p>
+        <div id="inlineShareQr" class="qr-render"></div>
+        <button class="btn btn-dark" onclick="openQrModal('share')">Enlarge QR Code</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Giving -->
+  <section id="giving" class="container" style="padding-top: 0;">
+    <div class="section-header">
+      <h2>Contact &amp; Partner With Us</h2>
+      <p>Thank you for supporting the ministry and community outreach of The Christian Assemblies International.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Tithes &amp; Offerings (EFT)</h3>
+        <p style="font-size: 0.92rem; color: var(--muted);">Your generosity fuels our worship, youth development, and family care programmes.</p>
+        <!-- EDIT HERE: Replace placeholder bank details below -->
+        <div class="eft-box" id="eftDetails">
+          <strong>Account Name:</strong> The Christian Assemblies International<br/>
+          <strong>Bank:</strong> [Insert Church Bank Name]<br/>
+          <strong>Account Number:</strong> [Insert Account Number]<br/>
+          <strong>Branch Code:</strong> [Insert Branch Code]<br/>
+          <strong>Reference:</strong> Tithe / Offering / Youth
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="copyEft()">Copy Bank Details</button>
+          <button class="btn btn-dark" onclick="openQrModal('giving')">Show Giving QR</button>
+        </div>
+        <p id="copyFeedback" style="font-size: 0.85rem; color: #16a34a; margin-top: 0.5rem; display: none;">Bank details copied to clipboard!</p>
+      </div>
+
+      <div class="card">
+        <h3>Find Us &amp; Get in Touch</h3>
+        <!-- EDIT HERE: Replace placeholder address and phone below -->
+        <p style="margin-bottom: 0.75rem;"><strong>📍 Address:</strong> [Insert Church Street Address &amp; Suburb]</p>
+        <p style="margin-bottom: 0.75rem;"><strong>📞 Church Office / WhatsApp:</strong> [Insert Admin Phone Number]</p>
+        <p style="margin-bottom: 1.25rem;"><strong>✉️ Email:</strong> [Insert Church Email Address]</p>
+        <p style="font-size: 0.88rem; color: var(--muted);">Need transport to Sunday service or a pastoral visit? Reach out to your care group leader or send us a message.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>The Christian Assemblies International</strong> • Die Christen-Gemeentes Intl</p>
+    <p style="margin-top: 0.35rem;">"The Whole Gospel For The Whole World"</p>
+    <p style="margin-top: 1rem; font-size: 0.8rem;">
+      <a href="#home" style="color: #c084fc; text-decoration: none;">Back to Top</a> • 
+      <span style="cursor: pointer; text-decoration: underline;" onclick="alert('Leader Portal (Supabase) will be connected in Stage 2!')">Leader Login</span>
+    </p>
+  </footer>
+
+  <!-- QR Code Popup Modal -->
+  <div id="qrModalBackdrop" class="modal-backdrop" onclick="closeQrModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeQrModal()">&times;</button>
+      <h3 id="modalTitle" style="color: var(--primary); margin-bottom: 0.35rem;">Scan QR Code</h3>
+      <p id="modalDesc" style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem;"></p>
+      <div id="modalQrContainer" class="qr-render"></div>
+      <p id="modalUrlPreview" style="font-size: 0.78rem; color: var(--muted); word-break: break-all;"></p>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // EDIT HERE LATER WHEN LINKS ARE READY:
+    // ==========================================
+    const CHURCH_CONFIG = {
+      mainWhatsAppLink: "",   // e.g., "https://whatsapp.com..."
+      youthWhatsAppLink: "",  // e.g., "https://whatsapp.com..."
+      onlineGivingLink: ""    // e.g., "https://yoco.com..." or SnapScan URL
+    };
+
+    // Generate inline Share QR Code automatically using the live site URL
+    window.addEventListener("DOMContentLoaded", () => {
+      const siteUrl = window.location.href.split("#")[0];
+      new QRCode(document.getElementById("inlineShareQr"), {
+        text: siteUrl,
+        width: 170,
+        height: 170,
+        colorDark: "#090d16",
+        colorLight: "#ffffff"
+      });
+    });
+
+    // Open QR Modal for either Sharing the Site or Giving
+    function openQrModal(type) {
+      const backdrop = document.getElementById("qrModalBackdrop");
+      const container = document.getElementById("modalQrContainer");
+      const title = document.getElementById("modalTitle");
+      const desc = document.getElementById("modalDesc");
+      const urlPreview = document.getElementById("modalUrlPreview");
+
+      container.innerHTML = "";
+      const baseUrl = window.location.href.split("#")[0];
+      let targetUrl = baseUrl;
+
+      if (type === "giving") {
+        title.textContent = "Tithes & Offerings QR";
+        if (CHURCH_CONFIG.onlineGivingLink) {
+          targetUrl = CHURCH_CONFIG.onlineGivingLink;
+          desc.textContent = "Scan with your phone camera to open our secure online giving page.";
+        } else {
+          targetUrl = baseUrl + "#giving";
+          desc.textContent = "Scan to open our church EFT banking details directly on your phone.";
+        }
+      } else {
+        title.textContent = "Share Our Church Website";
+        desc.textContent = "Scan with any smartphone camera to visit The Christian Assemblies International.";
+      }
+
+      new QRCode(container, {
+        text: targetUrl,
+        width: 210,
+        height: 210,
+        colorDark: "#090d16",
+        colorLight: "#ffffff"
+      });
+
+      urlPreview.textContent = targetUrl;
+      backdrop.classList.add("open");
+    }
+
+    function closeQrModal() {
+      document.getElementById("qrModalBackdrop").classList.remove("open");
+    }
+
+    // Handle WhatsApp buttons smoothly before links are added
+    function handleWhatsAppPlaceholder(groupName) {
+      const link = groupName.includes("Youth")
+        ? CHURCH_CONFIG.youthWhatsAppLink
+        : CHURCH_CONFIG.mainWhatsAppLink;
+
+      if (link) {
+        window.open(link, "_blank");
+      } else {
+        alert(groupName + " invite link is being set up! Once added in CHURCH_CONFIG, this button will open WhatsApp directly.");
+      }
+    }
+
+    // Copy EFT details to clipboard
+    function copyEft() {
+      const text = document.getElementById("eftDetails").innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const fb = document.getElementById("copyFeedback");
+        fb.style.display = "block";
+        setTimeout(() => (fb.style.display = "none"), 3000);
+      });
+    }
+
+    // Temporary Stage 1 prayer handler (will save directly to Supabase in Stage 2)
+    function submitPrayerLocal(e) {
+      e.preventDefault();
+      const status = document.getElementById("prayerStatus");
+      status.textContent = "Thank you. Your prayer request has been recorded for our pastoral team.";
+      status.style.display = "block";
+      document.getElementById("prayerForm").reset();
+    }
+  </script>
+</body>
+</html>
