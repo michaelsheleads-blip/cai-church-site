@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Christian Assemblies International</title>
-  <script src="https://unpkg.com"></script>
+  <!-- Fixed: Direct link to qrcodejs library -->
+  <script src="https://cloudflare.com"></script>
   <style>
     :root {
       --primary: #1d4ed8;       /* Globe Blue from Emblem */
@@ -307,7 +308,7 @@
     .youth-item h4 { color: #fde68a; margin-bottom: 0.25rem; font-size: 1rem; }
     .youth-item p { font-size: 0.9rem; color: #eff6ff; }
 
-    /* Form & LiftMates-Style Framed QR Card */
+    /* Form & Framed QR Card */
     .form-group { margin-bottom: 1rem; }
     .form-group label {
       display: block;
@@ -362,6 +363,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-width: 165px;
+      min-height: 165px;
     }
 
     .eft-box {
@@ -548,7 +551,7 @@
     </div>
   </section>
 
-  <!-- Prayer & LiftMates-Style Framed QR Card -->
+  <!-- Prayer & Framed QR Card -->
   <div class="section-alt">
     <section id="prayer" class="container">
       <div class="section-head">
@@ -664,25 +667,34 @@
       document.getElementById("mobileMenu").classList.toggle("open");
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const siteUrl = window.location.href.split("#")[0];
-      new QRCode(document.getElementById("inlineShareQr"), {
-        text: siteUrl,
-        width: 145,
-        height: 145,
+    function renderQr(elementId, text, size) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.innerHTML = "";
+      if (typeof QRCode === "undefined") {
+        el.innerHTML = "<p style='font-size:0.8rem;color:#475569;padding:1rem;'>QR library offline</p>";
+        return;
+      }
+      new QRCode(el, {
+        text: text,
+        width: size,
+        height: size,
         colorDark: "#000000",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
       });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const siteUrl = window.location.href.split("#")[0];
+      renderQr("inlineShareQr", siteUrl, 145);
     });
 
     function openQrModal(type) {
       const backdrop = document.getElementById("qrModalBackdrop");
-      const container = document.getElementById("modalQrContainer");
       const title = document.getElementById("modalTitle");
       const desc = document.getElementById("modalDesc");
 
-      container.innerHTML = "";
       const baseUrl = window.location.href.split("#")[0];
       let targetUrl = baseUrl;
 
@@ -700,15 +712,7 @@
         desc.textContent = "Service Times • Youth • Prayer — Share with friends!";
       }
 
-      new QRCode(container, {
-        text: targetUrl,
-        width: 165,
-        height: 165,
-        colorDark: "#000000",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
-      });
-
+      renderQr("modalQrContainer", targetUrl, 165);
       backdrop.classList.add("open");
     }
 
